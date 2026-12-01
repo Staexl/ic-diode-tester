@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+tools/sim/sim
+tools/sim/sim.exe
