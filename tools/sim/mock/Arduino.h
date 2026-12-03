@@ -12,11 +12,20 @@ typedef bool boolean;
 #define DEC 10
 #define OUTPUT 1
 #define INPUT 0
+#define INPUT_PULLUP 2
 #define LOW 0
 #define HIGH 1
 #define A0 14
 #define A1 15
+#define A2 16
+#define A3 17
 #define _BV(b) (1u << (b))
+// AVR flash access: plain memory on a PC
+#define PROGMEM
+#define pgm_read_byte(a) (*(const uint8_t *)(a))
+#define pgm_read_ptr(a) ((const void *)*(a))
+#define strlen_P strlen
+#define memcpy_P memcpy
 // ATmega328P Timer1 bit positions
 #define COM1A1 7
 #define COM1A0 6
@@ -29,6 +38,16 @@ typedef bool boolean;
 #define CS10 0
 extern volatile uint8_t TCCR1A, TCCR1B;
 extern volatile uint16_t TCNT1, ICR1, OCR1A;
+// ADC registers, for code that parks the sample capacitor on an internal channel (14 = 1.1 V, 15 = GND)
+#define REFS0 6
+#define ADSC 6
+extern volatile uint8_t ADMUX;
+struct SimAdcsra {                      // writing ADSC runs a conversion at once; ADSC always reads back clear
+  uint8_t v = 0;
+  SimAdcsra &operator|=(unsigned b);
+  operator unsigned() const { return v; }
+};
+extern SimAdcsra ADCSRA;
 class __FlashStringHelper;
 #define F(s) (reinterpret_cast<const __FlashStringHelper *>(s))
 void pinMode(uint8_t, uint8_t);
@@ -36,10 +55,16 @@ void digitalWrite(uint8_t, uint8_t);
 int analogRead(uint8_t);
 void delay(unsigned long);
 unsigned long millis();
+bool simFetchLine(std::deque<char> &rx);  // sim_main.cpp: next stdin line into rx (blocks), false at EOF
 struct SimSerial {
   std::deque<char> rx;
   void begin(unsigned long) {}
-  int available() { return (int)rx.size(); }
+  // Like a UART that is never empty for long: when the firmware has read everything, the next stdin
+  // line arrives. That lets interactive commands (debug, live, scan) wait for input as on the board.
+  int available() {
+    if (rx.empty()) { fflush(stdout); if (!simFetchLine(rx)) exit(0); }
+    return (int)rx.size();
+  }
   int read() { if (rx.empty()) return -1; char c = rx.front(); rx.pop_front(); return (unsigned char)c; }
   size_t write(char c) { fputc(c, stdout); return 1; }
   size_t print(const char *s) { fputs(s, stdout); return strlen(s); }

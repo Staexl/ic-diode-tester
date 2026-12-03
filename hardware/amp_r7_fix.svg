@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100">
+<rect width="1440" height="1100" fill="#f8fafc"/>
+<text x="720.0" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#0f172a" font-weight="800" text-anchor="middle">Almost there: R7 is one row too low</text>
+<text x="720.0" y="86" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569" font-weight="400" text-anchor="middle">Chip as on your board: notch toward T1, left-side pins from the top = 5, 6, 7, 8. A line = the 5 holes in a row next to that pin.</text>
+<rect x="780" y="200" width="130" height="380" rx="12" fill="#1f2937"/>
+<path d="M825,580 A20,20 0 0,1 865,580" fill="#f8fafc"/>
+<text x="845" y="610" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569" font-weight="700" text-anchor="middle">notch (toward T1)</text>
+<text x="845" y="395" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#e5e7eb" font-weight="800" text-anchor="middle">LM358</text>
+<rect x="762" y="232" width="18" height="16" rx="3" fill="#cbd5e1"/>
+<text x="798" y="247" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="800" text-anchor="start">5</text>
+<rect x="498" y="220" width="228" height="40" rx="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="513" y="233" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="559" y="233" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="605" y="233" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="651" y="233" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="697" y="233" width="14" height="14" rx="2" fill="#3f3f46"/>
+<line x1="726" y1="240" x2="762" y2="240" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<text x="566" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#dc2626" font-weight="800" text-anchor="middle">pin 5's line</text>
+<rect x="762" y="332" width="18" height="16" rx="3" fill="#cbd5e1"/>
+<text x="798" y="347" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="800" text-anchor="start">6</text>
+<rect x="498" y="320" width="228" height="40" rx="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="513" y="333" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="559" y="333" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="605" y="333" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="651" y="333" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="697" y="333" width="14" height="14" rx="2" fill="#3f3f46"/>
+<line x1="726" y1="340" x2="762" y2="340" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<text x="566" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#dc2626" font-weight="800" text-anchor="middle">pin 6's line</text>
+<rect x="762" y="432" width="18" height="16" rx="3" fill="#cbd5e1"/>
+<text x="798" y="447" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="800" text-anchor="start">7</text>
+<rect x="498" y="420" width="228" height="40" rx="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="513" y="433" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="559" y="433" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="605" y="433" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="651" y="433" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="697" y="433" width="14" height="14" rx="2" fill="#3f3f46"/>
+<line x1="726" y1="440" x2="762" y2="440" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<text x="566" y="413" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#16a34a" font-weight="800" text-anchor="middle">pin 7's line</text>
+<rect x="762" y="532" width="18" height="16" rx="3" fill="#cbd5e1"/>
+<text x="798" y="547" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="800" text-anchor="start">8</text>
+<rect x="498" y="520" width="228" height="40" rx="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="513" y="533" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="559" y="533" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="605" y="533" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="651" y="533" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="697" y="533" width="14" height="14" rx="2" fill="#3f3f46"/>
+<line x1="726" y1="540" x2="762" y2="540" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<text x="566" y="513" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#16a34a" font-weight="800" text-anchor="middle">pin 8's line</text>
+<line x1="520" y1="240" x2="400" y2="170" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(460.0,205.0) rotate(-149.74356283647072)"><rect x="-38" y="-19" width="76" height="38" rx="16" fill="none" stroke="#16a34a" stroke-width="4"/><rect x="-30" y="-11" width="60" height="22" rx="10" fill="#e7d3b0" stroke="#a8916a" stroke-width="1.5"/><rect x="-20" y="-11" width="6" height="22" fill="#7c4a2d"/><rect x="-8" y="-11" width="6" height="22" fill="#111827"/><rect x="4" y="-11" width="6" height="22" fill="#eab308"/></g>
+<text x="460" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#16a34a" font-weight="800" text-anchor="middle">R6 ✓</text>
+<circle cx="520" cy="240" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<text x="388" y="164" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#dc2626" font-weight="800" text-anchor="end">+ rail (red, 5 V)</text>
+<line x1="658" y1="240" x2="658" y2="130" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(658.0,185.0) rotate(-90.0)"><rect x="-38" y="-19" width="76" height="38" rx="16" fill="none" stroke="#dc2626" stroke-width="4"/><rect x="-30" y="-11" width="60" height="22" rx="10" fill="#e7d3b0" stroke="#a8916a" stroke-width="1.5"/><rect x="-20" y="-11" width="6" height="22" fill="#7c4a2d"/><rect x="-8" y="-11" width="6" height="22" fill="#111827"/><rect x="4" y="-11" width="6" height="22" fill="#eab308"/></g>
+<text x="686" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#dc2626" font-weight="800" text-anchor="start">R7</text>
+<circle cx="658" cy="240" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<text x="658" y="118" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#2563eb" font-weight="800" text-anchor="middle">− rail (blue)</text>
+<circle cx="658" cy="340" r="17" fill="none" stroke="#dc2626" stroke-width="4"/>
+<line x1="646" y1="328" x2="670" y2="352" stroke="#dc2626" stroke-width="4"/>
+<line x1="670" y1="328" x2="646" y2="352" stroke="#dc2626" stroke-width="4"/>
+<line x1="680" y1="320" x2="680" y2="266" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+<path d="M671,270 L680,254 L689,270 Z" fill="#dc2626"/>
+<text x="696" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#dc2626" font-weight="800" text-anchor="start">move</text>
+<text x="696" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#dc2626" font-weight="800" text-anchor="start">up 1</text>
+<line x1="520" y1="340" x2="400" y2="390" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(460.0,365.0) rotate(157.38013505195957)"><rect x="-30" y="-11" width="60" height="22" rx="10" fill="#e7d3b0" stroke="#a8916a" stroke-width="1.5"/><rect x="-20" y="-11" width="6" height="22" fill="#7c4a2d"/><rect x="-8" y="-11" width="6" height="22" fill="#111827"/><rect x="4" y="-11" width="6" height="22" fill="#eab308"/></g>
+<text x="444" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#475569" font-weight="800" text-anchor="middle">R8</text>
+<circle cx="520" cy="340" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<text x="388" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#7c4a2d" font-weight="800" text-anchor="end">to the K line</text>
+<line x1="704" y1="340" x2="704" y2="440" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(704.0,390.0) rotate(90.0)"><rect x="-38" y="-19" width="76" height="38" rx="16" fill="none" stroke="#16a34a" stroke-width="4"/><rect x="-30" y="-11" width="60" height="22" rx="10" fill="#e7d3b0" stroke="#a8916a" stroke-width="1.5"/><rect x="-20" y="-11" width="6" height="22" fill="#7c4a2d"/><rect x="-8" y="-11" width="6" height="22" fill="#111827"/><rect x="4" y="-11" width="6" height="22" fill="#eab308"/></g>
+<text x="728" y="396" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#16a34a" font-weight="800" text-anchor="start">R9 ✓</text>
+<circle cx="704" cy="340" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<circle cx="704" cy="440" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<line x1="520" y1="440" x2="400" y2="490" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(460.0,465.0) rotate(157.38013505195957)"><rect x="-30" y="-11" width="60" height="22" rx="10" fill="#e7d3b0" stroke="#a8916a" stroke-width="1.5"/><rect x="-20" y="-11" width="6" height="22" fill="#7c4a2d"/><rect x="-8" y="-11" width="6" height="22" fill="#111827"/><rect x="4" y="-11" width="6" height="22" fill="#dc2626"/></g>
+<text x="444" y="438" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#475569" font-weight="800" text-anchor="middle">1k</text>
+<circle cx="520" cy="440" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<text x="388" y="502" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#2563eb" font-weight="800" text-anchor="end">− rail (blue)</text>
+<line x1="566" y1="440" x2="566" y2="492" stroke="#7c3aed" stroke-width="9" stroke-linecap="round"/>
+<circle cx="566" cy="440" r="15" fill="none" stroke="#b45309" stroke-width="4"/>
+<text x="580" y="490" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#7c3aed" font-weight="800" text-anchor="start">purple → A0: push in</text>
+<line x1="520" y1="540" x2="410" y2="540" stroke="#7c4a2d" stroke-width="9" stroke-linecap="round"/>
+<circle cx="520" cy="540" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<text x="398" y="546" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#dc2626" font-weight="800" text-anchor="end">+ rail (red)</text>
+<rect x="498" y="680" width="228" height="40" rx="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="513" y="693" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="559" y="693" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="605" y="693" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="651" y="693" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="697" y="693" width="14" height="14" rx="2" fill="#3f3f46"/>
+<text x="566" y="673" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#16a34a" font-weight="800" text-anchor="middle">K line ✓</text>
+<circle cx="520" cy="700" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<circle cx="612" cy="700" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<circle cx="704" cy="700" r="6" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<line x1="520" y1="700" x2="520" y2="740" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<text x="520" y="760" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569" font-weight="700" text-anchor="middle">test resistor's K leg</text>
+<line x1="612" y1="700" x2="612" y2="774" stroke="#7c4a2d" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="612" y="794" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#7c4a2d" font-weight="700" text-anchor="middle">R8's other leg</text>
+<line x1="704" y1="700" x2="756" y2="740" stroke="#0d9488" stroke-width="10" stroke-linecap="round"/>
+<text x="770" y="758" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#0f766e" font-weight="800" text-anchor="start">green wire → T1 right leg</text>
+<rect x="965" y="120" width="450" height="103" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+<text x="981" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#dc2626" font-weight="800" text-anchor="start">pin 5: WRONG (4.91 V, must be 2.55 V)</text>
+<text x="981" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0f172a" font-weight="500" text-anchor="start">Nothing pulls it down:</text>
+<text x="981" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0f172a" font-weight="500" text-anchor="start">R7's leg is not in pin 5's line.</text>
+<rect x="965" y="255" width="450" height="103" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+<text x="981" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#dc2626" font-weight="800" text-anchor="start">pin 6: R7's leg is here by mistake</text>
+<text x="981" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0f172a" font-weight="500" text-anchor="start">That pulls pin 6 down to 2.58 V.</text>
+<text x="981" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0f172a" font-weight="500" text-anchor="start">Only R8 and R9 belong in pin 6's line.</text>
+<rect x="965" y="390" width="450" height="103" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="981" y="421" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#b45309" font-weight="800" text-anchor="start">A0: push the purple wire in</text>
+<text x="981" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0f172a" font-weight="500" text-anchor="start">A0 read 4.25 V, pin 7 read 4.03 V.</text>
+<text x="981" y="475" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0f172a" font-weight="500" text-anchor="start">Same line = same number.</text>
+<rect x="965" y="525" width="450" height="76" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>
+<text x="981" y="556" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#16a34a" font-weight="800" text-anchor="start">R6 ✓  R9 ✓  K line ✓</text>
+<text x="981" y="583" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#0f172a" font-weight="500" text-anchor="start">Your last fixes worked. Part 3 passes now.</text>
+<rect x="60" y="850" width="1320" height="220" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="96" y="892" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#0f172a" font-weight="800" text-anchor="start">Fix (USB unplugged):</text>
+<circle cx="112" cy="927" r="14" fill="#334155"/>
+<text x="112" y="933" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#ffffff" font-weight="800" text-anchor="middle">1</text>
+<text x="140" y="934" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#0f172a" font-weight="600" text-anchor="start">R7: move its leg from pin 6's line UP one row, into pin 5's line (next to R6). Other leg stays.</text>
+<circle cx="112" cy="965" r="14" fill="#334155"/>
+<text x="112" y="971" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#ffffff" font-weight="800" text-anchor="middle">2</text>
+<text x="140" y="972" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#0f172a" font-weight="600" text-anchor="start">Check: pin 5's line has only R6 + R7. Pin 6's line has only R8 + R9.</text>
+<circle cx="112" cy="1003" r="14" fill="#334155"/>
+<text x="112" y="1009" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#ffffff" font-weight="800" text-anchor="middle">3</text>
+<text x="140" y="1010" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#0f172a" font-weight="600" text-anchor="start">Push the purple A0 wire firmly into pin 7's line.</text>
+<circle cx="112" cy="1041" r="14" fill="#334155"/>
+<text x="112" y="1047" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#ffffff" font-weight="800" text-anchor="middle">4</text>
+<text x="140" y="1048" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#0f172a" font-weight="600" text-anchor="start">Type  debug, hold the A2 lead by its plastic, and send me the whole output.</text>
+</svg>

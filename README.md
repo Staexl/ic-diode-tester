@@ -15,7 +15,9 @@ docs/decisions/                          design decisions
 CLAUDE.md                                context for Claude Code
 ```
 
-Check firmware changes without hardware: `python3 tools/sim/test_sim.py` (needs g++).
+Check firmware changes without hardware: `python3 tools/sim/test_sim.py` (needs g++). The simulator
+solves every node of the board, moves one wire at a time (17 wiring faults), and checks that `debug`
+names each one.
 
 ## Wiring
 
@@ -24,6 +26,7 @@ Check firmware changes without hardware: `python3 tools/sim/test_sim.py` (needs 
 | D9  | R2 free end (PWM in) |
 | A0  | LM358 pin 7 (Vf out) |
 | A1  | T1 emitter / top of R1. Optional: set `HAS_I_SENSE 1` |
+| A2  | Optional `debug` test lead: a loose jumper whose free end you touch to each test point |
 | GND | − rail (must be common) |
 | 5V  | + rail |
 
@@ -41,7 +44,22 @@ DUT: anode → +5 V row, cathode (band) → T1 collector row.
 Arduino IDE → open `firmware/diode_tester/diode_tester.ino` → Board: *Arduino Uno* → Upload.
 Serial Monitor: 115200 baud, *Newline*. Type `help`.
 
-## Calibrate (once, multimeter, ~5 min)
+## Find wiring faults: `debug`
+
+`debug` walks the whole board in 5 parts: power, PWM filter, current loop, DUT path, and probe. It
+asks for 23 test points, one at a time, each with the voltage it must show. It then names the wiring
+fault behind any mismatch, for example "K row is on T1's MIDDLE leg (base): move it to the RIGHT leg".
+Every reading is to GND:
+
+- `a`: plug a jumper into the Uno's A2, touch its free end to each point and press Enter. The tester
+  reads the point itself.
+- `m`: multimeter on DC V with the black probe on GND the whole time. Type the red probe's reading.
+
+You need a ~1k resistor (part 4) and a 1N4148 (calibration). With no faults found, `debug` also
+calibrates the current gain, a 2-point Vf, and (meter users) the meter's diode-test current for
+`live` / `scan`. Faults are listed in fix order; fix the first one, then run `debug` again.
+
+## Calibrate by hand (multimeter, ~5 min)
 
 Do the steps in this order. Values are saved in EEPROM.
 
@@ -67,6 +85,8 @@ python host/tester.py shell                                    # raw commands
 
 | Command | |
 |---|---|
+| `debug` | check every point of the board, name the wiring fault, then calibrate |
+| `live [mA]` / `scan [save \| part \| pins]` | meter-style probing of chip pins (`chips`, `ref` for references) |
 | `sweep <start> <stop> <n> [log\|lin]` | I–V sweep in mA, CSV out |
 | `vec <i1> <i2> ...` | run a current vector |
 | `test [part]` | pass/fail against the part's vector (default `1n4148`) |
@@ -76,6 +96,7 @@ python host/tester.py shell                                    # raw commands
 | `r1 <ohm>` / `vcc <mV>` / `imax <mA>` / `cfg` / `reset` | config |
 
 Output: CSV `i_set_mA,i_meas_mA,vf_V`. `#` lines are status, and every command ends with `# done`.
+Lines may end in LF, CR or CRLF (Serial Monitor, PuTTY and Proteus' Virtual Terminal all work).
 
 **Add a part:** edit `PARTS[]` in the firmware: `{ "name", n, { {mA, Vmin, Vmax}, ... } }`, up to 3 points.
 

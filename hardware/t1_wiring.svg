@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+<rect width="1400" height="1000" fill="#f8fafc"/>
+<text x="700.0" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="36" fill="#0f172a" font-weight="800" text-anchor="middle">Transistor T1: which wire goes with which leg</text>
+<text x="700.0" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#475569" font-weight="400" text-anchor="middle">Holes in one up-down line (F to J) are connected inside the breadboard.</text>
+<rect x="60" y="130" width="620" height="575" rx="22" fill="#ffffff" stroke="#dc2626" stroke-width="4"/>
+<text x="370" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#dc2626" font-weight="800" text-anchor="middle">NOW (wrong)</text>
+<rect x="90" y="305" width="464" height="264" rx="12" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="2"/>
+<rect x="172" y="321" width="44" height="232" rx="20" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="236" y="321" width="44" height="232" rx="20" fill="#ffedd5" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="300" y="321" width="44" height="232" rx="20" fill="#efe6df" stroke="#7c4a2d" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="123" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="123" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="123" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="123" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="123" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="187" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="187" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="187" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="187" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="187" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="251" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="251" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="251" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="251" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="251" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="315" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="315" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="315" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="315" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="315" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="379" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="379" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="379" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="379" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="379" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="443" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="443" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="443" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="443" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="443" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="507" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="507" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="507" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="507" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="507" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<text x="100" y="351" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">F</text>
+<text x="100" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">G</text>
+<text x="100" y="443" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">H</text>
+<text x="100" y="489" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">I</text>
+<text x="100" y="535" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">J</text>
+<polyline points="194,483 564,483" fill="none" stroke="#00000030" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(2,3)"/>
+<polyline points="194,483 564,483" fill="none" stroke="#facc15" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="194" cy="483" r="7" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<polyline points="258,529 564,529" fill="none" stroke="#00000030" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(2,3)"/>
+<polyline points="258,529 564,529" fill="none" stroke="#f97316" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="258" cy="529" r="7" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<polyline points="258,345 258,233" fill="none" stroke="#00000030" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(2,3)"/>
+<polyline points="258,345 258,233" fill="none" stroke="#7c4a2d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="258" cy="345" r="7" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<line x1="194" y1="529" x2="172" y2="555" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<rect x="160" y="553" width="24" height="56" rx="10" fill="#e7d3b0" stroke="#a8916a" stroke-width="1.5"/>
+<rect x="160" y="563" width="24" height="6" fill="#ea580c"/>
+<rect x="160" y="574" width="24" height="6" fill="#ea580c"/>
+<rect x="160" y="585" width="24" height="6" fill="#7c4a2d"/>
+<line x1="172" y1="609" x2="172" y2="629" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<path d="M180,425 L180,393 A78,30 0 0,1 336,393 L336,425 Z" fill="#18181b"/>
+<circle cx="194" cy="437" r="7" fill="#e4e4e7" stroke="#71717a" stroke-width="2"/>
+<text x="194" y="417" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#ffffff" font-weight="800" text-anchor="middle">E</text>
+<circle cx="258" cy="437" r="7" fill="#e4e4e7" stroke="#71717a" stroke-width="2"/>
+<text x="258" y="417" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#ffffff" font-weight="800" text-anchor="middle">B</text>
+<circle cx="322" cy="437" r="7" fill="#e4e4e7" stroke="#71717a" stroke-width="2"/>
+<text x="322" y="417" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#ffffff" font-weight="800" text-anchor="middle">C</text>
+<text x="258" y="221" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#7c4a2d" font-weight="700" text-anchor="middle">from the diode (K)</text>
+<text x="578" y="489" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#a16207" font-weight="700" text-anchor="start">to pin 2</text>
+<text x="578" y="535" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c2410c" font-weight="700" text-anchor="start">to pin 1</text>
+<text x="148" y="653" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569" font-weight="700" text-anchor="start">R1 to the − rail</text>
+<circle cx="258" cy="345" r="26" fill="none" stroke="#dc2626" stroke-width="5"/>
+<text x="298" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#dc2626" font-weight="800" text-anchor="start">brown wire is in the</text>
+<text x="298" y="297" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#dc2626" font-weight="800" text-anchor="start">MIDDLE leg's line</text>
+<rect x="720" y="130" width="620" height="575" rx="22" fill="#ffffff" stroke="#16a34a" stroke-width="4"/>
+<text x="1030" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#16a34a" font-weight="800" text-anchor="middle">SHOULD BE (right)</text>
+<rect x="750" y="305" width="464" height="264" rx="12" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="2"/>
+<rect x="832" y="321" width="44" height="232" rx="20" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="896" y="321" width="44" height="232" rx="20" fill="#ffedd5" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="960" y="321" width="44" height="232" rx="20" fill="#efe6df" stroke="#7c4a2d" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="783" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="783" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="783" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="783" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="783" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="847" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="847" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="847" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="847" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="847" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="911" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="911" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="911" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="911" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="911" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="975" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="975" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="975" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="975" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="975" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1039" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1039" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1039" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1039" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1039" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1103" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1103" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1103" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1103" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1103" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1167" y="338" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1167" y="384" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1167" y="430" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1167" y="476" width="14" height="14" rx="2" fill="#3f3f46"/>
+<rect x="1167" y="522" width="14" height="14" rx="2" fill="#3f3f46"/>
+<text x="760" y="351" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">F</text>
+<text x="760" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">G</text>
+<text x="760" y="443" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">H</text>
+<text x="760" y="489" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">I</text>
+<text x="760" y="535" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#a1a1aa" font-weight="700" text-anchor="middle">J</text>
+<polyline points="854,483 1224,483" fill="none" stroke="#00000030" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(2,3)"/>
+<polyline points="854,483 1224,483" fill="none" stroke="#facc15" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="854" cy="483" r="7" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<polyline points="918,529 1224,529" fill="none" stroke="#00000030" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(2,3)"/>
+<polyline points="918,529 1224,529" fill="none" stroke="#f97316" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="918" cy="529" r="7" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<polyline points="982,345 982,233" fill="none" stroke="#00000030" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(2,3)"/>
+<polyline points="982,345 982,233" fill="none" stroke="#7c4a2d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="982" cy="345" r="7" fill="#d4d4d8" stroke="#52525b" stroke-width="2"/>
+<line x1="854" y1="529" x2="832" y2="555" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<rect x="820" y="553" width="24" height="56" rx="10" fill="#e7d3b0" stroke="#a8916a" stroke-width="1.5"/>
+<rect x="820" y="563" width="24" height="6" fill="#ea580c"/>
+<rect x="820" y="574" width="24" height="6" fill="#ea580c"/>
+<rect x="820" y="585" width="24" height="6" fill="#7c4a2d"/>
+<line x1="832" y1="609" x2="832" y2="629" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round"/>
+<path d="M840,425 L840,393 A78,30 0 0,1 996,393 L996,425 Z" fill="#18181b"/>
+<circle cx="854" cy="437" r="7" fill="#e4e4e7" stroke="#71717a" stroke-width="2"/>
+<text x="854" y="417" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#ffffff" font-weight="800" text-anchor="middle">E</text>
+<circle cx="918" cy="437" r="7" fill="#e4e4e7" stroke="#71717a" stroke-width="2"/>
+<text x="918" y="417" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#ffffff" font-weight="800" text-anchor="middle">B</text>
+<circle cx="982" cy="437" r="7" fill="#e4e4e7" stroke="#71717a" stroke-width="2"/>
+<text x="982" y="417" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#ffffff" font-weight="800" text-anchor="middle">C</text>
+<text x="982" y="221" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#7c4a2d" font-weight="700" text-anchor="middle">from the diode (K)</text>
+<text x="1238" y="489" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#a16207" font-weight="700" text-anchor="start">to pin 2</text>
+<text x="1238" y="535" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#c2410c" font-weight="700" text-anchor="start">to pin 1</text>
+<text x="808" y="653" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569" font-weight="700" text-anchor="start">R1 to the − rail</text>
+<circle cx="982" cy="345" r="26" fill="none" stroke="#16a34a" stroke-width="5"/>
+<text x="1022" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#16a34a" font-weight="800" text-anchor="start">brown wire is in the</text>
+<text x="1022" y="297" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#16a34a" font-weight="800" text-anchor="start">RIGHT leg's line</text>
+<rect x="60" y="735" width="1280" height="230" rx="22" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<text x="100" y="783" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#0f172a" font-weight="800" text-anchor="start">Flat side of T1 facing you. Then:</text>
+<rect x="100" y="801" width="210" height="36" rx="18" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="205" y="825" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#a16207" font-weight="800" text-anchor="middle">LEFT leg (E)</text>
+<text x="330" y="825" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#0f172a" font-weight="600" text-anchor="start">→  yellow wire + R1</text>
+<rect x="100" y="845" width="210" height="36" rx="18" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="205" y="869" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#c2410c" font-weight="800" text-anchor="middle">MIDDLE leg (B)</text>
+<text x="330" y="869" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#0f172a" font-weight="600" text-anchor="start">→  orange wire only</text>
+<rect x="100" y="889" width="210" height="36" rx="18" fill="#efe6df" stroke="#7c4a2d" stroke-width="2"/>
+<text x="205" y="913" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#7c4a2d" font-weight="800" text-anchor="middle">RIGHT leg (C)</text>
+<text x="330" y="913" font-family="Segoe UI, Arial, sans-serif" font-size="21" fill="#0f172a" font-weight="600" text-anchor="start">→  brown wire that comes from the diode (K side)</text>
+<text x="940" y="827" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569" font-weight="600" text-anchor="start">The OTHER brown wire (next to</text>
+<text x="940" y="853" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#475569" font-weight="600" text-anchor="start">the grey one) is 5 V: no leg there.</text>
+<text x="940" y="899" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#16a34a" font-weight="800" text-anchor="start">Fix: move the end of the brown wire</text>
+<text x="940" y="925" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#16a34a" font-weight="800" text-anchor="start">from the diode into the RIGHT leg's line.</text>
+</svg>
