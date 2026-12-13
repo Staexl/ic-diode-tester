@@ -95,6 +95,7 @@ function components(){
 function route(w){
  const [x,y]=sockets[resolve(w.a)],[u,v]=sockets[resolve(w.b)];
  const d=`M${x} ${y}`,end=` ${u} ${v}`;
+ if(w.mux)return harnessRoute(w,x,y,u,v);
  switch(w.name){
  case 'PWM drive':return d+' C249 16 563 9'+end;
  case 'Vf output':return d+' C354 496 461 493 499 406 S574 291 640 301 S741 324'+end;
@@ -112,10 +113,11 @@ function cable(d,c,i,thick=6.6){
 }
 function plugs(h,c){const [x,y]=sockets[h];return dot(x,y,6,'#1f2835')+dot(x,y,4.2,c)+dot(x-1,y-1,1.6,'#ffffffa6')}
 function wires(){
- let g='';st.wires.forEach((w,i)=>{const c=palette[w.c];g+=cable(route(w),c,i)+`<g data-wire="${i}">`+plugs(resolve(w.a),c)+plugs(resolve(w.b),c)+'</g>'});
+ let g='';st.wires.forEach((w,i)=>{const ch=w.a.startsWith('#C'),c=ch?'#489dcc':palette[w.c];g+=cable(route(w),c,i,w.mux?(ch?3.6:4.5):6.6)+`<g data-wire="${i}">`+plugs(resolve(w.a),c)+plugs(resolve(w.b),c)+'</g>'});
  $('links').innerHTML=g
 }
 function showProbe(){
+ muxState();if(ic())return;
  let i=ic()?st.idx:1,[x,y]=sockets[contact(i)],top=y<270,c=palette.Orange;
  const d=top?`M882 340 C955 384 892 125 ${x-48} 172 Q${x} 176 ${x} 220`:`M882 340 C889 407 ${x} 406 ${x} ${y}`;
  let g=cable(d,c,-1,6)+plugs('H18',c);

@@ -1,3 +1,4 @@
+const muxPins=['S0','S1','S2','S3','EN'];
 const $=id=>document.getElementById(id), all=q=>Array.from(document.querySelectorAll(q));
 const icons={
  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2.3Q12 12 12 14 M12 17v.1',
@@ -23,8 +24,8 @@ const digital=['SCL','SDA','AREF','GND2',...Array.from({length:14},(_,i)=>'D'+(1
 digital.forEach((s,i)=>sockets['@'+s]=[146+16*i+(i>=10?10:0),117]);
 const bottom=['NC','IOREF','RST','3V3','5V','GND','GND3','VIN','A0','A1','A2','A3','A4','A5'];
 bottom.forEach((s,i)=>sockets['@'+s]=[210+16*i+(i>=8?10:0),403]);
-function net(h){return h[0]==='@'?h.startsWith('@GND')?'@GND':h:/^[A-E]/.test(h)?'u'+h.slice(1):/^[F-J]/.test(h)?'l'+h.slice(1):h[0]}
-const label=h=>h[0]==='@'?'Uno '+h.slice(1).replace(/GND[23]/,'GND'):({L:'Lower +',P:'Upper +',M:'Upper −',N:'Lower −'}[h[0]]||'')?({L:'Lower +',P:'Upper +',M:'Upper −',N:'Lower −'}[h[0]])+' '+h.slice(1):h;
+function net(h){return h[0]==='#'?h:h[0]==='@'?h.startsWith('@GND')?'@GND':h:/^[A-E]/.test(h)?'u'+h.slice(1):/^[F-J]/.test(h)?'l'+h.slice(1):h[0]}
+const label=h=>h[0]==='#'?'MUX '+h.slice(1):h[0]==='@'?'Uno '+h.slice(1).replace(/GND[23]/,'GND'):({L:'Lower +',P:'Upper +',M:'Upper −',N:'Lower −'}[h[0]]||'')?({L:'Lower +',P:'Upper +',M:'Upper −',N:'Lower −'}[h[0]])+' '+h.slice(1):h;
 const fixtures=[
  ['R2','B2','B6','10 kΩ'],['R3','D6','D10','10 kΩ'],['C1','A6','M6','470 nF'],['C2','A10','M10','470 nF'],
  ['R4','E10','F10','2.2 kΩ'],['R5','G10','N10','22 Ω'],['R1','B16','M16','324 Ω'],
@@ -43,7 +44,7 @@ const jumperList=[
 ];
 
 const standard=()=>jumperList.map(([a,b,c,name])=>({a,b,c,name}));
-function initial(){return {mode:'ic',chip:'LM393',part:'1n4148',fault:'none',bad:2,pos:24,amp:12,idx:0,step:13,wires:standard()}}
+function initial(){return {mode:'ic',chip:'LM393',part:'1n4148',fault:'none',bad:2,pos:24,amp:12,idx:0,step:13,wires:standard().concat(harness(8))}}
 let st=initial(),historyBack=[],historyNext=[],tool='select',tab='chart',color='Blue',start='',selected=-1,drag=null,timer=null,zoom=1,center=[595,265],notice=0,scanned=new Set(),issues=[],graph;
 const ic=()=>st.mode==='ic', reference=()=>DATA.lib[st.chip], count=()=>ic()?reference().length:2,common=()=>ic()?reference().indexOf(0):0;
 function pinName(i){return ({LM393:['OUT1','IN1−','IN1+','GND','IN2+','IN2−','OUT2','VCC'],LM351:['BAL1','IN−','IN+','VCC−','BAL2','OUT','VCC','NC']}[st.chip]||[])[i]||(i===common()?'GND':i===count()-1?'VCC':reference()[i]===null?'NC':'Pin '+(i+1))}
@@ -52,23 +53,25 @@ function pin(i,kind='dut',pos){const amp=kind==='amp',n=amp?8:count(),col=pos??(
  const first=i<n/2,upper=amp?first:!first;
  return (upper?'E':'F')+(col+(amp?(first?3-i:i-4):(first?i:n-1-i)))}
 function contact(i){return pin(i).replace('E','D').replace('F','G')}
-function resolve(h){return h==='ref'?pin(common()).replace('F','H'):h}
+function resolve(h){return h[0]==='!'?contact(+h.slice(1)):h==='ref'?pin(common()).replace('F','H'):h}
 function occupied(){const m={...fixed};for(let i=0;i<8;i++)m[pin(i,'amp')]='LM358 pin '+(i+1);for(let i=0;i<count();i++)m[pin(i)]=ic()?st.chip+' pin '+(i+1):i?'Cathode side':'Anode side';return m}
 function terminals(){
  const t={'@5V':'VCC','@GND':'GND','@D9':'PWM','@A0':'OUT',A2:'PWM',B6:'N1',D10:'N2',F10:'N3',M6:'GND',M10:'GND',N10:'GND',M16:'GND',H7:'VCC',I12:'P5',N12:'GND',I13:'P6',I18:'K',G13:'P6',G17:'OUT',N17:'GND',B16:'E',B17:'E',B18:'B',B19:'K',H12:'P5',H17:'OUT'};
  const a=Object.entries(t);['B','E','N2','GND','P5','P6','OUT','VCC'].forEach((v,i)=>a.push([pin(i,'amp'),v]));
  for(let i=0;i<count();i++)a.push([pin(i),i===common()?'VCC':'DUT '+(i+1)]);
+ if(ic())muxTerms(a);
  return a
 }
 function validate(){
- const parents={},seen={...occupied(),H18:'K probe'},problems=[],names=new Map(),bySignal=new Map();
+ const parents={},seen=ic()?occupied():{...occupied(),H18:'K probe'},problems=[],names=new Map(),bySignal=new Map();
  function root(k){if(!parents[k])parents[k]=k;return parents[k]===k?k:parents[k]=root(parents[k])}
  const find=h=>root(net(h));
  for(const w of st.wires){const a=resolve(w.a),b=resolve(w.b);for(const h of [a,b]){if(seen[h])problems.push(label(h)+' already holds '+seen[h]);seen[h]=w.name}parents[find(a)]=find(b)}
  const terms=terminals();
  for(const [h,n] of terms){const k=find(h);if(names.has(k)&&names.get(k)!==n)problems.push('Short between '+names.get(k)+' and '+n+' at '+label(h));else names.set(k,n);if(bySignal.has(n)&&find(bySignal.get(n))!==k)problems.push(n+' is open between '+label(bySignal.get(n))+' and '+label(h));else bySignal.set(n,h)}
- for(const w of st.wires)for(const h of [w.a,w.b])if(h[0]==='@'&&!['@GND','@A0','@D9','@5V','@A1','@A2'].includes(net(h)))problems.push(label(h)+' is outside the modeled tester');
- for(let i=0;i<count();i++)if(seen[contact(i)])problems.push('Free '+contact(i)+' for the orange probe');
+ for(const w of st.wires)for(const h of [w.a,w.b])if(h[0]==='@'&&!(ic()&&/^@D[2-6]$/.test(h))&&!['@GND','@A0','@D9','@5V','@A1','@A2'].includes(net(h)))problems.push(label(h)+' is outside the modeled tester');
+ if(ic())for(let i=count();i<16;i++)if(seen['#C'+i])problems.push('Leave unused MUX channel C'+i+' disconnected');
+ if(!ic())for(let i=0;i<count();i++)if(seen[contact(i)])problems.push('Free '+contact(i)+' for the orange probe');
  if(st.amp!==12&&problems.length)problems.unshift('Return the LM358 to columns 12–15 or restore wiring');
  graph={find,signal:h=>names.get(find(h)),seen};issues=[...new Set(problems)];return issues
 }
@@ -91,7 +94,7 @@ function identify(values){
  return best.score*2<values.length?'Unknown':best.name+' · '+best.score+'/'+values.length
 }
 function results(){
- const n=ic()?count():31, val=Array.from({length:n},(_,i)=>measured(i)),done=scanned.size===n&&!issues.length;
+ const n=ic()?count():31, val=Array.from({length:n},(_,i)=>ic()?(samples.has(i)?samples.get(i):reference()[i]):measured(i)),done=scanned.size===n&&!issues.length;
  if(ic()){const r=reference(),d=done?offset(val,r):0,ok=val.map((x,i)=>same(x,r[i],d)),good=ok.filter(Boolean).length;
  return {val,done,ok,d,pass:good===n,summary:done?(good===n?'Match':'Mismatch')+' · '+good+'/'+n+' pins':scanned.size+' / '+n+' pins'}}
  const lim=bands[st.part],ok=val.map((v,i)=>{const b=i===1?lim?.[0]:i===19?lim?.[1]:null;return b?v>=b[0]&&v<=b[1]:null});
@@ -103,7 +106,12 @@ function nodeHint(h){
  const sig=graph.signal(h);if(!sig)return 'Isolated strip';
  if(issues.length)return sig;
  if(sig==='VCC')return '5.100 V · positive reference';if(sig==='GND')return '0 V · Uno ground';
- if(ic())return sig.startsWith('DUT')?'Probe pin '+sig.slice(4):sig+' · DC inspection in diode mode';
+ if(ic()){
+ if(sig==='EN')return 'EN · '+(enabled?'LOW · connected':'HIGH · isolated');
+ if(/^S[0-3]$/.test(sig))return sig+' · '+((address>>Number(sig[1]))&1?'HIGH':'LOW');
+ if(sig==='K')return enabled?'K → C'+address:'K · MUX isolated';
+ return sig.startsWith('DUT')?'Pin '+sig.slice(4)+' · C'+(+sig.slice(4)-1):sig+' · DC inspection in diode mode'
+ }
  const row=sweep()[active()],j=['PWM','N1','N2','N3','B','E','K','P5','P6','OUT'].indexOf(sig);
  if(j!==-1)return sig+' · '+fix(row[4+j])+' V to ground';
  if(sig==='DUT 2')return 'K · '+fix(row[10])+' V to ground';return sig

@@ -7,7 +7,7 @@ per-part test vectors.
 
 **[Try the interactive Arduino and breadboard simulator](simulator/)**.
 Download the single HTML file and open it in a browser to move ICs, edit
-jumpers, scan pins and sweep diodes offline.
+jumpers, scan pins and sweep diodes offline. The [CD74HC4067 wiring guide and Uno sketch](simulator/#use-the-arduino-uno-sketch) automate the measurement of one pin at a time.
 
 ```
 firmware/diode_tester/diode_tester.ino   Uno firmware (Arduino IDE)

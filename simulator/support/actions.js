@@ -1,8 +1,9 @@
 const scene=$('scene');
 function camera(factor=zoom,point=center){
- const old=zoom;zoom=clamp(factor,1,4.5);
- center=center.map((v,k)=>{const b=k?530:1190;return clamp(point[k]+(v-point[k])*old/zoom,b/zoom/2,b-b/zoom/2)});
- const w=1190/zoom,h=530/zoom;scene.setAttribute('viewBox',[center[0]-w/2,center[1]-h/2,w,h].join(' '));
+ const old=zoom,wide=ic()?1518:1190,high=ic()?582:530,top=ic()?-44:0;
+ if(zoom===1&&factor===1)center=[wide/2,high/2+top];zoom=clamp(factor,1,4.5);
+ center=center.map((v,k)=>{const b=k?high:wide,p=k?top:0;return clamp(point[k]+(v-point[k])*old/zoom,p+b/zoom/2,p+b-b/zoom/2)});
+ const w=wide/zoom,h=high/zoom;scene.setAttribute('viewBox',[center[0]-w/2,center[1]-h/2,w,h].join(' '));
  $('scale').textContent=Math.round(100*zoom)+'%';$('minus').disabled=zoom===1;$('plus').disabled=zoom===4.5
 }
 function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.getScreenCTM().inverse())}
@@ -23,12 +24,12 @@ function move(which,col){
 }
 function switchModel(kind,key){
  change(()=>{st.mode=kind;st.idx=0;st.fault='none';st.bad=2;if(ic()){if(key)st.chip=key;st.pos=count()===8?24:22}else{if(key)st.part=key;st.pos=24;st.step=13}
- if(st.amp>=st.pos-3)st.amp=12;tab='chart'})
+ if(st.amp>=st.pos-3)st.amp=12;syncHarness();tab='chart';camera(1)})
 }
 function removeWire(i){change(()=>st.wires.splice(i,1))}
 function chooseTool(k){cancel();tool=k;scene.classList.toggle('wiring',tool==='wire');wires();configure();meter(results())}
 function connect(h){
- const used=graph.seen[h]||(h==='H18'?'K probe':null);
+ const used=graph.seen[h]||(!ic()&&h==='H18'?'K probe':null);
  if(used){toast(label(h)+' is occupied by '+used+'. Use another hole in the same strip.');return}
  if(!start){start=h;highlight(h);scene.querySelector('[data-hole="'+h+'"]').classList.add('hot');meter(results());toast('From '+label(h)+' · Select the second socket or press Esc.',true);return}
  if(h===start){chooseTool('wire');return}
@@ -55,10 +56,11 @@ function boardClick(el){
  const h=el.dataset.hole||el.dataset.fixed,k=el.dataset.wire;
  if(tool==='wire'&&h){connect(h);return}
  if(k!=null){
- const w=st.wires[k];if(tool==='probe'){toast(inspect(el)+' · '+nodeHint(resolve(w.a)));return}
+ const w=st.wires[k];if(tool==='probe'){if(ic()&&w.a.startsWith('#C')&&Number(w.a.slice(2))<count()){sample(Number(w.a.slice(2)));return}toast(inspect(el)+' · '+nodeHint(resolve(w.a)));return}
  cancel();selected=+k;wires();toast(inspect(el)+' <button class="border" data-cut="'+k+'">Remove</button> <button class="icon" data-act="cancel" aria-label="Cancel">'+icon('x')+'</button>',true);return
  }
  if(el.dataset.pin!=null){sample(+el.dataset.pin);return}
+ if(h&&ic()&&h.startsWith('#C')&&+h.slice(2)<count()){sample(+h.slice(2));return}
  if(h&&ic()){let i=reference().findIndex((_,i)=>net(pin(i))===net(h));if(i>=0){sample(i);return}}
  toast(inspect(el))
 }
@@ -103,7 +105,7 @@ scene.addEventListener('pointerup',e=>{
  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-hole]')?.dataset.hole;
  if(target===resolve(w[end]))return;
  if(!target||graph.seen[target]||net(target)===net(other)){toast('Drop the wire end on a free socket.');return}
- change(()=>{w[end]=target;w.name='Jumper'})
+ change(()=>{w[end]=target;w.name='Jumper';if(w.mux)w.mux='edited'})
  }
  else if(d.which)move(d.which,d.col);
  else if(tool==='wire'&&d.el?.dataset.hole){const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-hole]');if(target){if(!start)connect(d.el.dataset.hole);if(start)connect(target.dataset.hole)}}
@@ -120,7 +122,7 @@ document.addEventListener('click',e=>{
  if(d.move)move('dut',st.pos+Number(d.move));
  if(d.cut!=null)removeWire(+d.cut);
  if(d.act==='clear')change(()=>st.wires=[]);
- if(d.act==='restore')change(()=>{st.amp=12;st.wires=standard()});
+ if(d.act==='restore')change(()=>{st.amp=12;st.wires=standard();syncHarness()});
  if(d.act==='cancel')chooseTool(tool)
 });
 $('ic').onclick=()=>{if(!ic())switchModel('ic')};$('diode').onclick=()=>{if(ic())switchModel('diode')};
@@ -139,5 +141,5 @@ document.addEventListener('keydown',e=>{
  if(k==='escape')chooseTool('select');if(k==='delete'&&selected>=0)removeWire(selected);
  if(['s','w','p'].includes(k))chooseTool(({s:'select',w:'wire',p:'probe'})[k])
 });
-$('hardware').innerHTML=arduino()+breadboard();camera();scanned.add(0);render();
+$('hardware').innerHTML=arduino()+breadboard();camera();validate();initializeReadings();render();
 new ResizeObserver(()=>{if(tab==='chart')renderOutput()}).observe($('out'));

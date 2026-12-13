@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IC Diode Tester · Virtual workbench</title>
+<title>IC Diode Tester · Automatic MUX tester</title>
 <style>
 :root{color-scheme:dark;--bg:#10171f;--panel:#17202b;--panel2:#1d2835;--line:#303d4a;--text:#f0f5f9;--sub:#a6b7c8;--mint:#55e1bf;--dark:#062920;--orange:#ffb768;--bad:#ff887f;--mono:Consolas,"Courier New",monospace;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;font-variant-numeric:tabular-nums;color:var(--text);background:var(--bg);accent-color:var(--mint);scrollbar-color:#526477 #17212a}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}::selection{background:#61ebcf;color:#102227}h1{font-size:21px;font-weight:650;letter-spacing:-.55px}h2{font-size:17px;letter-spacing:-.22px;font-weight:630}h3{font-size:14px;font-weight:600}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid transparent;border-radius:7px;background:none;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;line-height:1.15;transition:background .12s,color .12s}button{padding:6px 11px;white-space:nowrap}button:hover:not(:disabled),select:hover:not(:disabled){background-color:#293846;color:white}button:disabled,input:disabled,select:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button svg,.ico{width:18px;height:18px;flex:none}button.primary{background:var(--mint);color:var(--dark);height:40px;font-weight:700;min-width:134px;font-size:15px}button.primary:hover:not(:disabled){background:#86f1d7;color:var(--dark)}button.primary.stop{background:var(--orange);color:#311808}
@@ -25,34 +25,43 @@ aside{grid-area:side;overflow:auto;background:var(--panel);border-left:1px solid
 #scene [data-wire].lit .line{stroke:#fff;stroke-width:10}
 @media(max-width:900px){header{position:sticky;top:0;z-index:5}}
 @media(max-width:420px){.tools button,.tools .icon{width:27px}.tabs button{font-size:11.5px}}
+#muxSetup{margin-top:13px}#muxSetup label{margin:0}#pace{width:43%;height:33px;font-size:13px}
+#muxBar{position:absolute;bottom:49px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:17px;padding:8px 14px;background:#192430;border:1px solid #344351;border-radius:8px;color:#c4d4df;font:13px var(--mono);white-space:nowrap;pointer-events:none}
+#muxText{color:var(--mint)}#muxBar[data-enabled="1"] #muxText{color:var(--orange)}#muxBits{white-space:pre}.muxName{font:600 13px "Segoe UI",sans-serif}
+#bench:has(#muxBar:not([hidden])) #scene{inset:61px 0 89px;height:calc(100% - 150px)}
+aside section{padding-top:15px;padding-bottom:15px}
+@media(max-width:700px){.muxName{display:none}#muxBar{gap:10px;font-size:11px;padding:7px 8px;bottom:45px}#bench:has(#muxBar:not([hidden])) #scene{inset:51px 0 76px;height:calc(100% - 127px)}}
 </style>
 </head>
 <body>
-<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="24" height="24" rx="5"/><path d="M12 2v4m6-4v4m6-4v4M12 30v4m6-4v4m6-4v4M2 12h4m-4 6h4m-4 6h4m24-12h4m-4 6h4m-4 6h4M10 19h4l3-7 3 12 3-7h3"/></svg><h1>IC Diode Tester</h1><span>Virtual workbench</span></div>
+<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="24" height="24" rx="5"/><path d="M12 2v4m6-4v4m6-4v4M12 30v4m6-4v4m6-4v4M2 12h4m-4 6h4m-4 6h4m24-12h4m-4 6h4m-4 6h4M10 19h4l3-7 3 12 3-7h3"/></svg><h1>IC Diode Tester</h1><span>Automatic MUX tester</span></div>
 <div class="actions row"><button id="guide" title="Wiring and test guide" aria-label="Guide" data-i="help"><span>Guide</span></button><button id="reset" title="Reset workbench (undoable)" aria-label="Reset workbench" data-i="reset"><span>Reset</span></button><button id="run" class="primary"></button></div></header>
 <main>
 <div id="bench">
-<svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 530" aria-label="Arduino Uno wired to the LM358 tester on a solderless breadboard"><defs id="defs"></defs><g id="hardware"></g><g id="parts"></g><g id="links"></g><g id="probe"></g><g id="preview" pointer-events="none"></g></svg>
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 530" aria-label="Arduino Uno wired to the LM358 tester on a solderless breadboard"><defs id="defs"></defs><g id="hardware"></g><g id="breakout"></g><g id="parts"></g><g id="links"></g><g id="probe"></g><g id="preview" pointer-events="none"></g></svg>
 <div class="floating"><div class="tools"><button data-tool="select" title="Select or move (S)" aria-label="Select" data-i="cursor"><span>Select</span></button><button data-tool="wire" title="Connect holes (W)" aria-label="Wire" data-i="wire"><span>Wire</span></button><button data-tool="probe" title="Probe pins or inspect nodes (P)" aria-label="Probe" data-i="probe"><span>Probe</span></button><div class="colors row" id="colors" hidden></div><div class="sep"></div><button class="icon" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" data-i="undo"></button><button class="icon" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo" data-i="redo"></button></div>
 <div class="tools"><button id="minus" class="icon" title="Zoom out" aria-label="Zoom out" data-i="minus"></button><span id="scale">100%</span><button id="plus" class="icon" title="Zoom in" aria-label="Zoom in" data-i="plus"></button><div class="sep"></div><button class="icon" id="fit" title="Fit to screen" aria-label="Fit to screen" data-i="fit"></button></div></div>
+<div id="muxBar"><span class="muxName">CD74HC4067</span><b id="muxText"></b><span id="muxBits"></span><span id="muxEn"></span></div>
 <div id="toast" hidden></div><div class="strip"><span class="row" id="message" role="status"></span><span class="row mono" id="status"></span></div>
 </div>
 <aside>
 <section><h2 class="row" data-i="settings">Test setup</h2><div class="seg"><button id="ic" data-i="chip">IC scan</button><button id="diode" data-i="diode">Diode test</button></div>
 <label for="model" id="modelLabel">Device under test</label><select id="model"></select>
 <label for="fault">Simulated fault</label><div class="dual"><select id="fault"></select><select id="badPin" aria-label="Faulty pin"></select></div>
+<div class="between" id="muxSetup"><label for="pace">Auto scan speed</label><select id="pace"><option value="150">Fast</option><option value="420" selected>Normal</option><option value="950">Slow</option></select></div>
 <div id="drive" hidden><div class="between"><label for="current">PWM current</label><b class="mono" id="setpoint"></b></div><input id="current" type="range" min="1" max="31" step="1" value="13"><div class="between"><small>0.05 mA</small><small>1.55 mA</small></div></div>
 </section>
-<section><div class="between"><h2>Probe reading</h2><span class="tiny row" id="live"></span></div>
+<section><div class="between"><h2 id="readTitle">Pin reading</h2><span class="tiny row" id="live"></span></div>
 <div id="readout"></div><div id="where"></div><div id="meterInfo"></div></section>
 <section id="mapSection"><div class="between"><h2 id="pinTitle">IC pinout</h2><div class="row" id="place"></div></div><div id="pinmap"></div><small id="settingInfo"></small></section>
 </aside>
 <div id="plots"><nav class="tabs" aria-label="Output views"><button data-tab="chart" data-i="chart"><span id="chartTitle">Pin signature</span></button><button data-tab="table" data-i="table">Readings</button><button data-tab="wires" data-i="wire">Wiring</button><button id="csv" title="Export simulated readings as CSV" aria-label="Export CSV" data-i="download"><span>Export CSV</span></button></nav><div id="out"></div></div>
 </main>
 <dialog id="help"><div class="between"><h2>Workbench guide</h2><button class="icon" id="close" aria-label="Close guide" data-i="x"></button></div>
-<h3>Scan an IC</h3><p>Choose a device and press <b>Run scan</b>. The orange K probe moves in pin order. Click a lead, the pinout, or a chart column to probe one pin. The dot marks pin 1. The red lead holds the unpowered IC’s common pin at the tester’s positive reference. Keep it separate from Arduino GND.</p>
+<h3>Scan an IC</h3><p>Choose a device and press <b>Run scan</b>. The CD74HC4067 connects K to just one pin at a time. Click a lead, pinout button or chart column to sample one pin. Stop or completion isolates all channels. The display holds the most recent reading. The dot marks pin 1. The red lead holds the unpowered IC’s common pin at the tester’s positive reference. Keep it separate from Arduino GND.</p>
+<h3>Multiplexer connections</h3><p>Connect SIG to K at H18. Use D2, D3, D4 and D5 for S0 through S3. D6 drives EN. High disconnects the channels while the address changes. C0 goes to pin 1, C1 to pin 2, and so on. The red common lead stays fixed for the whole scan. The bit display lists S3 first. The simulation assumes ideal switching. The separate Uno sketch estimates the switch voltage drop. Module header positions vary. Use the printed signal names and fit a 10 kΩ pull-up from EN to VCC plus a 100 nF bypass capacitor across VCC and GND on the hardware.</p>
 <h3>Check a diode</h3><p>Choose <b>Diode test</b> and set the PWM current. <b>Run sweep</b> steps from 0.05 to 1.55 mA. The diode verdict checks the firmware bands at 0.10 and 1.00 mA. A reversed diode and a broken path can both read OL. Use Probe to read simulated DC node voltages relative to the Uno ground.</p>
-<h3>Place parts and edit wires</h3><p>Drag the test device along the gap or use the arrow buttons. The test leads track the device. Drag the LM358 to explore misplacement. Its surrounding circuit stays fixed. In <b>Wire</b>, choose a color and click two free sockets. Each column connects A–E and F–J separately. Each horizontal power rail is continuous. The two blue rails share a jumper.</p>
+<h3>Place parts and edit wires</h3><p>Drag the test device along the gap or use the arrow buttons. The simulator routes the channel leads to the selected package. Physical leads must be connected once for each package. Drag the LM358 to explore misplacement. Its surrounding circuit stays fixed. In <b>Wire</b>, choose a color and click two free sockets. Each column connects A–E and F–J separately. Each horizontal power rail is continuous. The two blue rails share a jumper.</p>
 <p style="margin-top:8px">In Select, drag a wire end to a free socket or click the wire to remove it. <b>Wiring</b> lists endpoints, checks connections and restores the layout. Drag empty space to pan and scroll to zoom. Use <kbd>S</kbd>, <kbd>W</kbd>, <kbd>P</kbd> for the tools, <kbd>Esc</kbd> to cancel, and <kbd>Ctrl Z</kbd> to undo.</p>
 <h3>What the simulation covers</h3><p id="source"></p><p style="margin-top:8px">A match describes the diode signature only. It cannot verify IC operation. OL starts at 3.00 V. Values below 0.25 V count as a common or shorted IC pin. Wiring outside the modeled circuit pauses readings. No physical hardware is controlled.</p></dialog>
 <div id="tip" hidden></div>
