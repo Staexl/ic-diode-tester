@@ -109,6 +109,9 @@ static void buildNet(double duty) {
   if (!strcmp(d, "1n4148"))        { is = 2.52e-9; n = 1.752; rs = 0.568; }
   else if (!strcmp(d, "led"))      { is = 9.4e-15; n = 2.5;   rs = 2.0; }
   else if (!strcmp(d, "schottky")) { is = 1e-6;    n = 1.1;   rs = 0.5; }
+  else if (!strcmp(d, "7402in"))   { is = 2.2e-16; n = 1.0;   rs = 4780; }   // 7402 input: ~1.00V@65uA, ~1.73V@0.21mA, OL@0.65mA
+  else if (!strcmp(d, "si65"))     { is = 1.5e-11; n = 1.45;  rs = 0.5; }    // ~0.65 V @ 0.65 mA
+  else if (!strcmp(d, "si76"))     { is = 3.0e-13; n = 1.45;  rs = 0.5; }    // ~0.76 V @ 0.65 mA
   if (is > 0) { R(AROW, DM, rs); dutDio = dio.size(); dio.push_back({DM, KROW, is, n}); }
   else if (!strcmp(d, "reverse"))  { R(AROW, DM, 0.568); dutDio = dio.size(); dio.push_back({KROW, DM, 2.52e-9, 1.752}); }
   else if (!strcmp(d, "short"))    { dutRes = res.size(); R(AROW, KROW, WIRE); }
@@ -269,7 +272,8 @@ bool simFetchLine(std::deque<char> &rx) {
       solve();
       int k = nodeByName(arg);
       printf("!v %.4f\r\n", k >= 0 ? V[k] : 0.0);
-    } else { fprintf(stderr, "SIM: unknown %s", line); exit(2); }
+    } else if (!strcmp(cmd, "tick")) return true;        // let pollLine() see no key yet and run one live/scan tick
+    else { fprintf(stderr, "SIM: unknown %s", line); exit(2); }
     fflush(stdout);
   }
   return false;

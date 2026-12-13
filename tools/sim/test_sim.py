@@ -318,6 +318,63 @@ def main():
           not asked and not probs and any("calibrating" in l for l in out),
           ("pins 5-7 asked | " if asked else "") + " | ".join(probs))
 
+    # ---- v1.18 auto-ranging live & scan + chip ID (handles 7402 resistive ~1.73 V inputs without false OL)
+    def scan_pins(s, cmd, pins):
+        s.send(cmd, "!dut open", "!tick", "!tick")      # waitRelease(true): 2 open ticks
+        for i, p in enumerate(pins):
+            if p == "OL":
+                s.send("")                              # Enter logs dead/NC pin (no waitRelease after OL)
+            else:
+                # waitContact needs 4 ticks (1st sets prev, next 3 match STABLE_N=3); waitRelease needs 2 open ticks
+                s.send(f"!dut {p}", "!tick", "!tick", "!tick", "!tick")
+                if cmd == "scan" or i + 1 < len(pins):
+                    s.send("!dut open", "!tick", "!tick")
+        if cmd == "scan":
+            s.send("end")
+        out = []
+        while True:
+            l = s.line()
+            out.append(l)
+            if l == "# done":
+                return out
+
+    s = Sim(DUT="open", VOS=0)
+    # live (auto): reads 7402in (~1.73 V, NOT OL), normal diode (~0.65 V), LED (~1.6-1.8 V), short (0 V), open (OL)
+    s.send("live", "!dut open", "!tick", "!dut 7402in", "!tick", "!dut si65", "!tick",
+           "!dut led", "!tick", "!dut short", "!tick", "!dut open", "!tick", "")
+    lout = []
+    while True:
+        l = s.line()
+        lout.append(l)
+        if l == "# done":
+            break
+    vals = [float(l.split()[1]) for l in lout if l.startswith("> ") and "OL" not in l]
+    check("live (auto): 7402in ~1.73 V, si65 ~0.65 V, led ~1.6-1.8 V, short ~0 V",
+          len(vals) >= 4 and 1.65 < vals[0] < 1.82 and 0.60 < vals[1] < 0.70 and 1.55 < vals[2] < 1.85 and vals[3] < 0.05,
+          str(vals))
+
+    # scan 14 on a simulated 7402 (outputs si65, resistive inputs 7402in, pins 6/8 si76, pin 7 short, pin 14 1n4148)
+    pins_7402 = ["si65", "7402in", "7402in", "si65", "7402in", "si76", "short",
+                 "si76", "7402in", "si65", "7402in", "7402in", "si65", "1n4148"]
+    sout = scan_pins(s, "scan 14", pins_7402)
+    check("scan 14: auto-ranges 7402 resistive inputs and IDs 7402 (14/14)",
+          any("# ID: 7402 (14/14" in l for l in sout), " | ".join(l for l in sout if l.startswith("#")))
+
+    # scan (no count, terminated by `end`) on a damaged 7402 (pin 2 shorted) -> identifies 7402 & flags diff pin 2
+    pins_bad = list(pins_7402); pins_bad[1] = "short"
+    bout = scan_pins(s, "scan", pins_bad)
+    check("scan + end: damaged 7402 IDs closest 7402 (13/14) and flags pin 2",
+          any("# closest: 7402 (13/14" in l and "diff: 2" in l for l in bout),
+          " | ".join(l for l in bout if l.startswith("#")))
+
+    # scan 14 on a simulated 7421 (with true NC/OL pins 3 & 11) -> IDs 7421 (14/14)
+    pins_7421 = ["1n4148", "1n4148", "OL", "1n4148", "1n4148", "si65", "short",
+                 "si65", "1n4148", "1n4148", "OL", "1n4148", "1n4148", "1n4148"]
+    o7421 = scan_pins(s, "scan 14", pins_7421)
+    check("scan 14: 7421 with NC/OL pins IDs 7421 (14/14)",
+          any("# ID: 7421 (14/14" in l for l in o7421), " | ".join(l for l in o7421 if l.startswith("#")))
+    s.close()
+
     print(f"\n{'ALL PASS' if not FAILS else f'{len(FAILS)} FAILED'}")
     sys.exit(1 if FAILS else 0)
 

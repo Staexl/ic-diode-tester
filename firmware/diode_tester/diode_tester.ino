@@ -36,7 +36,9 @@ const uint8_t  NAVG      = 64;                   // ADC samples averaged per rea
 const float    R8_OHM    = 100000.0f;            // diff-amp R8: also pulls ~20 uA through the DUT
 const float    VF_OPEN   = 3.00;                 // LM358 output tops out ~3.3-3.5 V
 const float    VF_SHORT  = 0.10;
-const char     VERSION[] = "1.17";
+const float    PROBE_LO  = 0.05f;                // mA: contact detect + >Voc floor
+const float    METER_VOC = 2.28f;                // V: multimeter diode-mode Voc (from 7402 sweep)
+const char     VERSION[] = "1.18";
 
 // ---------------- part test vectors ----------------
 // {current mA, Vmin V, Vmax V}. Room-temperature sanity bands at 0.1 and 1 mA, inside this board's
@@ -94,7 +96,7 @@ CalPt cpI = {0, 0, false}, cpV = {0, 0, false};
 uint16_t code = 0;        // present duty numerator n (0..PWM_FS)
 uint8_t  clampWhy = 0;    // 0 none, 1 imax, 2 hardware max
 
-void saveCfg() { EEPROM.put(0, cfg); }
+NOINL void saveCfg() { EEPROM.put(0, cfg); }
 void loadCfg() {
   EEPROM.get(0, cfg);
   if (cfg.magic != MAGIC || isnan(cfg.r1) || cfg.r1 <= 0 || !(cfg.probe > 0)) { cfg = DEFAULTS; saveCfg(); }
@@ -113,7 +115,7 @@ void pwmInit() {
 
 // Fast PWM is high for OCR1A+1 ticks of 4096, so duty = n/4096 with OCR1A = n-1.
 // n = 0 disconnects the pin and drives it low for a true 0.
-void pwmWrite(uint16_t n) {
+NOINL void pwmWrite(uint16_t n) {
   if (n > PWM_FS) n = PWM_FS;
   code = n;
   if (n == 0) {
@@ -127,14 +129,14 @@ void pwmWrite(uint16_t n) {
 
 // ---------------- current math ----------------
 float iFull()             { return cfg.vcc * KDIV / cfg.r1; }               // mA @ 100% duty, uncal
-float iCmd(uint16_t n)    { return (float)n / PWM_FS * iFull(); }           // uncalibrated
-float iTrue(uint16_t n)   { return n ? cfg.ig * iCmd(n) + cfg.io : 0.0f; }  // calibrated
-float iHwMax()            { return iTrue(PWM_FS); }
+NOINL float iCmd(uint16_t n)  { return (float)n / PWM_FS * iFull(); }           // uncalibrated
+NOINL float iTrue(uint16_t n) { return n ? cfg.ig * iCmd(n) + cfg.io : 0.0f; }  // calibrated
+float iHwMax()                { return iTrue(PWM_FS); }
 // R8 sits between the DUT cathode (VCC - Vf) and U2's inverting input (~VCC/2),
 // so the DUT carries an extra (VCC/2 - Vf)/R8 on top of T1's current.
-float iR8(float vf)       { return (cfg.vcc * 0.5f - vf * 1000.0f) / R8_OHM; }  // mA
+NOINL float iR8(float vf)     { return (cfg.vcc * 0.5f - vf * 1000.0f) / R8_OHM; }  // mA
 
-float setCurrent(float target) {
+NOINL float setCurrent(float target) {
   clampWhy = 0;
   if (target <= 0) { pwmWrite(0); return 0; }
   float t = target;
@@ -148,14 +150,14 @@ float setCurrent(float target) {
 }
 
 // ---------------- measurement ----------------
-float readV(uint8_t pin) {                        // volts, uncalibrated
+NOINL float readV(uint8_t pin) {                        // volts, uncalibrated
   analogRead(pin);                                // discard first sample after mux switch
   uint32_t acc = 0;
   for (uint8_t k = 0; k < NAVG; k++) acc += analogRead(pin);
   return acc * (cfg.vcc / 1000.0f) / (1024.0f * NAVG);
 }
 
-Meas measure() {
+NOINL Meas measure() {
   Meas m;
   m.vraw = readV(VF_PIN);
   m.vf   = cfg.vg * m.vraw + cfg.vo;
@@ -168,19 +170,19 @@ Meas measure() {
   return m;
 }
 
-Meas stepTo(float target) { setCurrent(target); delay(SETTLE_MS); return measure(); }
+NOINL Meas stepTo(float target) { setCurrent(target); delay(SETTLE_MS); return measure(); }
 
-void printHeader() { Serial.println(F("i_set_mA,i_meas_mA,vf_V")); }
-void printRow(const Meas &m) {
+NOINL void printHeader() { Serial.println(F("i_set_mA,i_meas_mA,vf_V")); }
+NOINL void printRow(const Meas &m) {
   Serial.print(m.i, 4);  Serial.print(',');
   Serial.print(m.im, 4); Serial.print(',');
   Serial.println(m.vf, 4);
 }
-void done() { Serial.println(F("# done")); }
+NOINL void done() { Serial.println(F("# done")); }
 
 // Next serial char with line endings folded: LF, CR and CRLF all arrive as one '\n'. -1 = nothing yet.
 // (The Arduino Serial Monitor sends LF; PuTTY and Proteus' Virtual Terminal send CR.)
-int serialChar() {
+NOINL int serialChar() {
   static bool cr = false;
   while (Serial.available()) {
     char c = Serial.read();
@@ -191,7 +193,7 @@ int serialChar() {
   return -1;
 }
 
-void noteClamp() {
+NOINL void noteClamp() {
   if (clampWhy == 1) { Serial.print(F("# clamped to imax ")); Serial.print(cfg.imax, 2); Serial.println(F(" mA")); }
   if (clampWhy == 2) { Serial.print(F("# clamped to hardware max ")); Serial.print(iHwMax(), 2);
                        Serial.println(F(" mA (set by R1)")); }
@@ -207,7 +209,7 @@ const char *classify(float vf) {
 }
 
 // ---------------- commands ----------------
-void cmdSweep(float a, float b, int n, bool lg) {
+NOINL void cmdSweep(float a, float b, int n, bool lg) {
   if (n < 2) n = 2;
   if (n > 500) n = 500;
   if (lg && (a <= 0 || b <= 0)) { Serial.println(F("# err: log sweep needs start > 0")); done(); return; }
@@ -227,7 +229,7 @@ void cmdSweep(float a, float b, int n, bool lg) {
   done();
 }
 
-void cmdVec(char *first) {                       // continues the caller's strtok
+NOINL void cmdVec(char *first) {                 // continues the caller's strtok
   Serial.println(F("# vector"));
   printHeader();
   for (char *tok = first; tok; tok = strtok(NULL, " ,\t")) {
@@ -245,7 +247,7 @@ const Part *findPart(const char *name) {
   return NULL;
 }
 
-void cmdParts() {
+NOINL void cmdParts() {
   for (uint8_t k = 0; k < NPARTS; k++) {
     Serial.print(F("# ")); Serial.print(PARTS[k].name); Serial.print(F(":"));
     for (uint8_t j = 0; j < PARTS[k].n; j++) {
@@ -258,7 +260,7 @@ void cmdParts() {
   done();
 }
 
-void cmdTest(const char *name) {
+NOINL void cmdTest(const char *name) {
   const Part *p = findPart(name ? name : "1n4148");
   if (!p) { Serial.println(F("# err: unknown part, see `parts`")); done(); return; }
   Serial.print(F("# test ")); Serial.println(p->name);
@@ -304,7 +306,7 @@ void cmdTest(const char *name) {
   done();
 }
 
-void cmdSet(float mA) {
+NOINL void cmdSet(float mA) {
   setCurrent(mA);
   noteClamp();
   delay(SETTLE_MS);
@@ -323,7 +325,7 @@ const float   STABLE_DV = 0.010;
 
 // Non-blocking line check: 0 = nothing yet, 1 = Enter (empty line) or "ol", 2 = q / quit,
 // 3 = end / done, 4 = any other text, 5 = b / back.
-uint8_t pollLine() {
+NOINL uint8_t pollLine() {
   static char w[6];
   static uint8_t len = 0;
   int c;
@@ -351,21 +353,45 @@ uint8_t scanKey() {
 
 float probeV() { return measure().vf; }
 
-void printVolts(float v) {              // multimeter style: OL when open
+// Auto-range current along the meter's load line V + I*Rm = METER_VOC so high-Vf resistive pins
+// (e.g. 7402 inputs) don't clip to OL. Caller already measured v0 at PROBE_LO.
+NOINL float meterRead(float v0) {
+  if (v0 >= VF_OPEN || v0 < SCAN_GND) return v0;
+  float hi = cfg.probe, lo = PROBE_LO;
+  if (lo >= hi) return v0;
+  Meas m = stepTo(hi);
+  if (m.vf < 0.75f) return m.vf;                // fast path: normal diode <= 0.75 V
+  float rm = (METER_VOC - 0.63f) / (hi + iR8(0.63f));
+  for (uint8_t k = 0; k < 6; k++) {
+    float mid = 0.5f * (lo + hi);
+    m = stepTo(mid);
+    if (m.vf >= VF_OPEN || m.vf + m.i * rm > METER_VOC) hi = mid;
+    else lo = mid;
+  }
+  return stepTo(lo).vf;
+}
+
+NOINL void printVolts(float v) {                // multimeter style: OL when open
   if (v >= VF_OPEN) { Serial.print(F("OL")); return; }
   Serial.print(v, 3); Serial.print(F(" V"));
   if (v < VF_SHORT) Serial.print(F("  SHORT"));
 }
 
-void cmdLive(float mA) {
-  setCurrent(mA > 0 ? mA : cfg.probe);
+NOINL void cmdLive(float mA) {
+  bool aut = mA <= 0;
+  setCurrent(aut ? PROBE_LO : mA);
   noteClamp();
   delay(SETTLE_MS);
-  Serial.print(F("# live at ")); Serial.print(iTrue(code), 3);
-  Serial.println(F(" mA - probe in the air must read OL | Enter stops"));
-  bool shown = false; float last = 0; unsigned long tLast = 0;
+  Serial.print(F("# live "));
+  if (aut) Serial.print(F("auto")); else { Serial.print(iTrue(code), 3); Serial.print(F(" mA")); }
+  Serial.println(F(" - air = OL | Enter stops"));
+  bool shown = false, ranged = false; float last = 0; unsigned long tLast = 0;
   while (!pollLine()) {
     float v = probeV();
+    if (aut) {
+      if (v >= VF_OPEN && ranged) { ranged = false; v = stepTo(PROBE_LO).vf; }
+      if (v < VF_OPEN && (!ranged || fabs(v - last) > 0.08f)) { v = meterRead(v); ranged = v < VF_OPEN; }
+    }
     bool open = v >= VF_OPEN;
     if (!shown || open != (last >= VF_OPEN) || (!open && fabs(v - last) > 0.005) || millis() - tLast > 2000) {
       Serial.print(F("> ")); printVolts(v); Serial.println();
@@ -379,7 +405,7 @@ void cmdLive(float mA) {
 
 // Wait until the probe sits on something (STABLE_N steady readings, not open).
 // Returns 0 = contact, 1 = user pressed Enter (records whatever is there), 2 = quit, 3 = end, 5 = back.
-uint8_t waitContact(float &out) {
+NOINL uint8_t waitContact(float &out) {
   float prev = 99, sum = 0; uint8_t same = 0;
   for (;;) {
     uint8_t k = scanKey();
@@ -397,7 +423,7 @@ uint8_t waitContact(float &out) {
 
 // Wait until the probe is lifted (open twice in a row). 0 = lifted (or Enter), 2 = quit, 3 = end, 5 = back.
 // atStart: if it never reads open, something is wired between A and K - say so once after 3 s.
-uint8_t waitRelease(bool atStart) {
+NOINL uint8_t waitRelease(bool atStart) {
   uint8_t n = 0;
   bool warned = !atStart;
   unsigned long t0 = millis();
@@ -408,9 +434,8 @@ uint8_t waitRelease(bool atStart) {
     float v = probeV();
     if (v >= VF_OPEN) { if (++n >= 2) return 0; } else n = 0;
     if (!warned && millis() - t0 > 3000) {
-      Serial.print(F("# probe in the air and it still reads ")); Serial.print(v, 3);
-      Serial.println(F(" V? Something is between A and K"));
-      Serial.println(F("# (1N4148 left in? chip pin in the K row?) | Enter = start anyway"));
+      Serial.print(F("# air reads ")); Serial.print(v, 3);
+      Serial.println(F(" V - something on A-K? | Enter = go"));
       warned = true;
     }
     delay(40);
@@ -419,14 +444,15 @@ uint8_t waitRelease(bool atStart) {
 
 void scanAbort() { pwmWrite(0); Serial.println(F("# scan aborted")); done(); }
 
-// Same pin on two chips? Both OL, both GND/short, or within SCAN_TOL.
-bool pinMatch(float x, float r) {
+// Same pin on two chips? Both OL, both GND/short, or within tol (wider on >1 V resistive library pins).
+NOINL bool libPinMatch(float x, float r, float off) {
   if (x >= VF_OPEN || r >= VF_OPEN) return x >= VF_OPEN && r >= VF_OPEN;
   if (x < SCAN_GND || r < SCAN_GND) return x < SCAN_GND && r < SCAN_GND;
-  return fabs(x - r) <= SCAN_TOL;
+  return fabs(x - off - r) <= (r > 1.0f ? 0.15f : SCAN_TOL);
 }
+bool pinMatch(float x, float r) { return libPinMatch(x, r, 0.0f); }
 
-void printPinV(float x) {               // meter style: OL / GND / volts
+NOINL void printPinV(float x) {         // meter style: OL / GND / volts
   if (x >= VF_OPEN) { Serial.print(F("OL")); return; }
   if (x < SCAN_GND) { Serial.print(F("0 V  (GND / short)")); return; }   // exact value is in the CSV
   Serial.print(x, 3); Serial.print(F(" V"));
@@ -435,7 +461,7 @@ void printPinV(float x) {               // meter style: OL / GND / volts
 // ---- chip library ----
 float libV(const Chip &c, uint8_t p) { return c.mv[p] < 0 ? 9.99f : c.mv[p] / 1000.0f; }   // V, OL = 9.99
 
-void loadChip(uint8_t i, Chip &c) { memcpy_P(&c, &CHIPS[i], sizeof(Chip)); }
+NOINL void loadChip(uint8_t i, Chip &c) { memcpy_P(&c, &CHIPS[i], sizeof(Chip)); }
 
 int8_t findChip(const char *name) {
   Chip c;
@@ -443,21 +469,13 @@ int8_t findChip(const char *name) {
   return -1;
 }
 
-// Library pins: OL / GND must agree; other pins within SCAN_TOL after removing the offset `off`.
-bool libPinMatch(float x, float r, float off) {
-  if (x >= VF_OPEN || r >= VF_OPEN) return x >= VF_OPEN && r >= VF_OPEN;
-  if (x < SCAN_GND || r < SCAN_GND) return x < SCAN_GND && r < SCAN_GND;
-  return fabs(x - off - r) <= SCAN_TOL;
-}
-
-// Compare a scan with a library chip. The meter and an uncalibrated tester differ by a near-constant
-// offset (test current, amplifier), so the median difference is removed first and reported.
+// Compare a scan with a library chip. Offset uses <=1 V diode pins so resistive pins don't skew it.
 // Returns how many pins match; off = tester minus meter, V.
-uint8_t libCompare(const float *x, uint8_t n, const Chip &c, float &off) {
+NOINL uint8_t libCompare(const float *x, uint8_t n, const Chip &c, float &off) {
   int16_t d[LIB_PINS]; uint8_t k = 0;
   for (uint8_t p = 0; p < n && p < c.n; p++) {
     float r = libV(c, p);
-    if (x[p] >= VF_OPEN || x[p] < SCAN_GND || r >= VF_OPEN || r < SCAN_GND) continue;
+    if (x[p] >= VF_OPEN || x[p] < SCAN_GND || r > 1.0f || r < SCAN_GND) continue;
     float e = (x[p] - r) * 1000.0f;
     int16_t v = (int16_t)(e + (e > 0 ? 0.5f : -0.5f));
     uint8_t j = k++;
@@ -471,7 +489,7 @@ uint8_t libCompare(const float *x, uint8_t n, const Chip &c, float &off) {
 }
 
 // After a scan with no part named: which library chip does it look like?
-void identify(const float *v, uint8_t n) {
+NOINL void identify(const float *v, uint8_t n) {
   Chip c; int8_t best = -1; uint8_t bm = 0; float boff = 0;
   for (uint8_t i = 0; i < NCHIPS; i++) {
     loadChip(i, c);
@@ -480,19 +498,24 @@ void identify(const float *v, uint8_t n) {
     if (best < 0 || m > bm) { best = i; bm = m; boff = off; }
   }
   if (best < 0) {
-    if (n >= 8) { Serial.print(F("# no library chip has ")); Serial.print(n); Serial.println(F(" pins - `chips` lists them")); }
+    if (n >= 8) { Serial.print(F("# no ")); Serial.print(n); Serial.println(F("-pin chip in library (`chips`)")); }
     return;
   }
   loadChip(best, c);
-  if (bm * 2 < n) { Serial.println(F("# doesn't look like any library chip")); return; }
-  Serial.print(bm == n ? F("# looks like a ") : F("# closest library chip: ")); Serial.print(c.name);
+  if (bm * 2 < n) { Serial.println(F("# unknown chip")); return; }
+  Serial.print(bm == n ? F("# ID: ") : F("# closest: ")); Serial.print(c.name);
   Serial.print(F(" (")); Serial.print(bm); Serial.print('/'); Serial.print(n);
-  Serial.print(F(" pins match, offset ")); Serial.print(boff, 3); Serial.println(F(" V vs the meter)"));
+  Serial.print(F(", off ")); Serial.print(boff, 3); Serial.print(F(" V)"));
+  if (bm < n) {
+    Serial.print(F(" diff:"));
+    for (uint8_t p = 0; p < n; p++) if (!libPinMatch(v[p], libV(c, p), boff)) { Serial.print(' '); Serial.print(p + 1); }
+  }
+  Serial.println();
 }
 
-void cmdChips() {
+NOINL void cmdChips() {
   Chip c;
-  Serial.println(F("# chip library (your meter's vectors) - `scan <name>`"));
+  Serial.println(F("# chips (`scan <name>`):"));
   for (uint8_t i = 0; i < NCHIPS; i++) {
     loadChip(i, c);
     Serial.print(F("#  ")); Serial.print(c.name); Serial.print(F("  ")); Serial.print(c.n); Serial.println(F(" pins"));
@@ -501,7 +524,7 @@ void cmdChips() {
 }
 
 // One meter line per pin: "> pin 3   0.612 V   ok" (saved reference) or "...   meter 0.631 V" (library)
-void printPinLine(uint8_t p, float x, bool cmp, const RefVec &ref, int8_t part, const Chip &c) {
+NOINL void printPinLine(uint8_t p, float x, bool cmp, const RefVec &ref, int8_t part, const Chip &c) {
   Serial.print(F("> pin ")); Serial.print(p); Serial.print(p < 10 ? F("   ") : F("  "));
   printPinV(x);
   if (part >= 0) {
@@ -533,7 +556,7 @@ void redoPin(uint8_t &count) {
 // n = 0: count pins 1, 2, 3... until the user types `end` (max SCAN_MAX). n > 0: stop after n pins.
 // part >= 0: compare with that library chip and stop after its pin count.
 // After `end` the whole vector is printed as CSV for the host tool.
-void cmdScan(uint8_t n, bool save, int8_t part) {
+NOINL void cmdScan(uint8_t n, bool save, int8_t part) {
   RefVec ref;
   EEPROM.get(REF_ADDR, ref);
   Chip c;
@@ -542,20 +565,18 @@ void cmdScan(uint8_t n, bool save, int8_t part) {
   uint8_t lim = n ? n : part >= 0 ? c.n : SCAN_MAX;
   float v[SCAN_MAX];
 
-  setCurrent(cfg.probe);
+  setCurrent(PROBE_LO);
   noteClamp();
   delay(SETTLE_MS);
-  Serial.print(F("# scan at ")); Serial.print(iTrue(code), 3); Serial.print(F(" mA"));
+  Serial.print(F("# scan auto (")); Serial.print(PROBE_LO, 2); Serial.print('-'); Serial.print(cfg.probe, 2); Serial.print(F(" mA)"));
   if (n) { Serial.print(F(", ")); Serial.print(n); Serial.print(F(" pins")); }
   Serial.println();
-  if (part >= 0) { Serial.print(F("# comparing with the library ")); Serial.print(c.name); Serial.print(F(" (")); Serial.print(c.n);
-                  Serial.println(F(" pins, your multimeter's values) - stops after the last pin")); }
-  if (save)     Serial.println(F("# saving this chip as the reference - use a known-good chip"));
-  else if (part >= 0) {}
-  else if (cmp) { Serial.print(F("# comparing with the saved reference (")); Serial.print(ref.n); Serial.println(F(" pins)")); }
-  else          Serial.println(F("# no saved reference - values only (`scan save` a good chip first)"));
-  Serial.println(F("# touch pin 1, 2, 3..., lift between | Enter = dead pin | b = redo | end | q = quit"));
-  if (probeV() < VF_OPEN) Serial.println(F("# lift the probe to start"));
+  if (part >= 0) { Serial.print(F("# vs ")); Serial.print(c.name); Serial.print(F(" (")); Serial.print(c.n); Serial.println(F(" pins)")); }
+  else if (save) Serial.println(F("# saving reference"));
+  else if (cmp)  { Serial.print(F("# vs saved ref (")); Serial.print(ref.n); Serial.println(F(" pins)")); }
+  else           Serial.println(F("# auto-ID mode: type `end` after last pin"));
+  Serial.println(F("# touch 1,2,3... | Enter=OL | b=redo | end | q"));
+  if (probeV() < VF_OPEN) Serial.println(F("# lift probe to start"));
   uint8_t k = waitRelease(true);
   if (k == 2) { scanAbort(); return; }
 
@@ -566,9 +587,16 @@ void cmdScan(uint8_t n, bool save, int8_t part) {
     if (k == 2) { scanAbort(); return; }
     if (k == 3) break;
     if (k == 5) { redoPin(count); continue; }
+    if (k == 0) {
+      x = meterRead(x);
+      setCurrent(PROBE_LO);
+      delay(SETTLE_MS);
+      if (x >= VF_OPEN) continue;                   // probe slipped off mid-read
+    }
     v[count++] = x;
     printPinLine(count, x, cmp, ref, part, c);
-    if (!n && cmp && count == ref.n) Serial.println(F("# that was the last pin of the reference - type end"));
+    if (!n && part < 0 && ((cmp && count == ref.n) || (!cmp && (count == 14 || count == 16))))
+      Serial.println(F("# type `end` to ID, or keep scanning"));
     if (count >= lim || x >= VF_OPEN) continue;    // done, or a dead pin (already reads open)
     while ((k = waitRelease(false)) == 5) redoPin(count); // b while still on the pin: lift, touch it again
     if (k == 2) { scanAbort(); return; }
@@ -603,8 +631,7 @@ void cmdScan(uint8_t n, bool save, int8_t part) {
   }
   if (rn) {
     if (part >= 0 && fabs(off) > 0.03) {
-      Serial.print(F("# tester reads ")); Serial.print(off, 3);
-      Serial.println(F(" V vs the meter (removed before comparing; `debug` brings it near 0)"));
+      Serial.print(F("# offset vs meter: ")); Serial.print(off, 3); Serial.println(F(" V (removed)"));
     }
     if (count != rn) { Serial.print(F("# pin count differs: the reference has ")); Serial.println(rn); }
     uint8_t miss = count > rn ? count - rn : rn - count;   // missing / extra pins count too
@@ -622,7 +649,7 @@ void cmdScan(uint8_t n, bool save, int8_t part) {
   done();
 }
 
-void cmdRef(bool clear) {
+NOINL void cmdRef(bool clear) {
   RefVec ref;
   EEPROM.get(REF_ADDR, ref);
   if (clear) { ref.magic = 0; EEPROM.put(REF_ADDR, ref); Serial.println(F("# reference cleared")); done(); return; }
@@ -633,7 +660,7 @@ void cmdRef(bool clear) {
 }
 
 // Calibration: one point = gain-only (current) / offset-only (Vf); two points = gain + offset.
-void addCal(CalPt &p, float raw, float tru, float &g, float &o, bool offsetOnly, float minSpan) {
+NOINL void addCal(CalPt &p, float raw, float tru, float &g, float &o, bool offsetOnly, float minSpan) {
   bool two = p.ok && fabs(raw - p.raw) >= minSpan;
   float ng, no;
   if (two)             { ng = (tru - p.tru) / (raw - p.raw); no = tru - ng * raw; }
@@ -652,7 +679,7 @@ void addCal(CalPt &p, float raw, float tru, float &g, float &o, bool offsetOnly,
   saveCfg();
 }
 
-void printCfg() {
+NOINL void printCfg() {
   Serial.print(F("# diode_tester v")); Serial.println(VERSION);
   Serial.print(F("# r1="));    Serial.print(cfg.r1, 3);    Serial.print(F(" ohm  vcc="));
   Serial.print(cfg.vcc, 0);    Serial.print(F(" mV  imax=")); Serial.print(cfg.imax, 2);
@@ -1020,7 +1047,7 @@ NOINL bool dbgCal() {
   return true;
 }
 
-void cmdDebug() {
+NOINL void cmdDebug() {
   float x;
   for (uint8_t i = 0; i < NPT; i++) pv[i] = SKIP;
   memset(dbgF, 0, sizeof dbgF);
@@ -1057,16 +1084,10 @@ void cmdDebug() {
   done();
 }
 
-void printHelp() {
-  Serial.println(F("# commands (mA / V):"));
-  Serial.println(F("#  debug - check every board point + calibrate"));
-  Serial.println(F("#  live [mA] - meter-style reading, Enter stops"));
-  Serial.println(F("#  scan [save | part | pins] - pin by pin, `end` to finish"));
-  Serial.println(F("#  chips - chip library | ref [clear] - saved good chip"));
-  Serial.println(F("#  sweep <start> <stop> <n> [log|lin] | vec <i1> <i2> ... -> CSV"));
-  Serial.println(F("#  test [part] | parts - diode pass/fail"));
-  Serial.println(F("#  set <mA> | off | meas - hold / stop / read once"));
-  Serial.println(F("#  calv <V> | cali <mA> | calclear - calibrate at `set`"));
+NOINL void printHelp() {
+  Serial.println(F("# cmds (mA/V): debug | live [mA] | scan [save|part|pins] | chips | ref [clear]"));
+  Serial.println(F("#  sweep <a> <b> <n> [log|lin] | vec <i...> | test [part] | parts"));
+  Serial.println(F("#  set <mA> | off | meas | calv <V> | cali <mA> | calclear"));
   Serial.println(F("#  probe <mA> | r1 <ohm> | vcc <mV> | imax <mA> | cfg | reset"));
   done();
 }
@@ -1090,7 +1111,7 @@ void handle(char *line) {
     if (!a1) { Serial.println(F("# usage: vec <i1> <i2> ...")); done(); return; }
     cmdVec(a1);
   }
-  else if (!strcmp(cmd, "live"))  cmdLive(a1 ? atof(a1) : cfg.probe);
+  else if (!strcmp(cmd, "live"))  cmdLive(a1 ? atof(a1) : 0);
   else if (!strcmp(cmd, "scan")) {                 // scan [save] [part | pins], any order
     int n = 0; int8_t part = -1; bool save = false; char *bad = NULL;
     for (char *a = a1; a; a = strtok(NULL, " ,\t")) {
@@ -1100,7 +1121,7 @@ void handle(char *line) {
       else if (isdigit(*a) && atoi(a) <= SCAN_MAX) n = atoi(a);
       else                                        bad = a;
     }
-    if (bad) { Serial.print(F("# '")); Serial.print(bad); Serial.println(F("' isn't in the chip library - `chips` lists it")); done(); }
+    if (bad) { Serial.print(F("# unknown chip '")); Serial.print(bad); Serial.println(F("' (see `chips`)")); done(); }
     else cmdScan(n, save, part);
   }
   else if (!strcmp(cmd, "chips")) cmdChips();
@@ -1113,13 +1134,13 @@ void handle(char *line) {
   else if (!strcmp(cmd, "off"))   { pwmWrite(0); Serial.println(F("# off")); done(); }
   else if (!strcmp(cmd, "meas"))  { printHeader(); printRow(measure()); done(); }
   else if (!strcmp(cmd, "cali")) {
-    if (!a1 || !code) { Serial.println(F("# usage: `set <mA>`, read the meter, then `cali <mA>`")); done(); return; }
+    if (!a1 || !code) { Serial.println(F("# usage: set <mA>, then cali <mA>")); done(); return; }
     float vf = cfg.vg * readV(VF_PIN) + cfg.vo;      // meter is in series with the DUT
     addCal(cpI, iCmd(code), atof(a1) - iR8(vf), cfg.ig, cfg.io, false, 0.2f * iCmd(code));
     printCfg(); done();
   }
   else if (!strcmp(cmd, "calv")) {
-    if (!a1 || !code) { Serial.println(F("# usage: `set <mA>`, read Vf with the meter, then `calv <V>`")); done(); return; }
+    if (!a1 || !code) { Serial.println(F("# usage: set <mA>, then calv <V>")); done(); return; }
     addCal(cpV, readV(VF_PIN), atof(a1), cfg.vg, cfg.vo, true, 0.10f);
     printCfg(); done();
   }
@@ -1133,12 +1154,12 @@ void handle(char *line) {
     Serial.println(F("# current cal cleared (re-run cali)")); printCfg(); done();
   }
   else if (!strcmp(cmd, "vcc")) {
-    if (!a1 || atof(a1) < 3000 || atof(a1) > 5500) { Serial.println(F("# usage: vcc <mV>  (e.g. vcc 4970)")); done(); return; }
+    if (!a1 || atof(a1) < 3000 || atof(a1) > 5500) { Serial.println(F("# usage: vcc <mV>")); done(); return; }
     cfg.vcc = atof(a1); cfg.ig = 1; cfg.io = 0; cfg.vg = 1; cfg.vo = 0; cpI.ok = cpV.ok = false; saveCfg();
     Serial.println(F("# cal cleared (re-run cali/calv)")); printCfg(); done();
   }
   else if (!strcmp(cmd, "probe")) {
-    if (!a1 || atof(a1) <= 0 || atof(a1) > 20) { Serial.println(F("# usage: probe <mA>  (your meter's diode-test current)")); done(); return; }
+    if (!a1 || atof(a1) <= 0 || atof(a1) > 20) { Serial.println(F("# usage: probe <mA>")); done(); return; }
     cfg.probe = atof(a1); saveCfg(); printCfg(); done();
   }
   else if (!strcmp(cmd, "imax")) {
@@ -1146,7 +1167,7 @@ void handle(char *line) {
     cfg.imax = atof(a1); saveCfg(); printCfg(); done();
   }
   else if (!strcmp(cmd, "reset")) { cfg = DEFAULTS; cpI.ok = cpV.ok = false; saveCfg(); printCfg(); done(); }
-  else { Serial.print(F("# err: unknown command '")); Serial.print(cmd); Serial.println(F("' - try `help`")); done(); }
+  else { Serial.print(F("# err: unknown '")); Serial.print(cmd); Serial.println(F("' (try `help`)")); done(); }
 }
 
 // ---------------- main ----------------
