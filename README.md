@@ -5,6 +5,10 @@ device under test (DUT), runs a vector of test currents and reads Vf back. The
 output is I–V curves, a Shockley fit (n, Is), and pass/fail results against
 per-part test vectors.
 
+**[Try the interactive Arduino and breadboard simulator](simulator/)**.
+Download the single HTML file and open it in a browser to move ICs, edit
+jumpers, scan pins and sweep diodes offline.
+
 ```
 firmware/diode_tester/diode_tester.ino   Uno firmware (Arduino IDE)
 host/tester.py                           PC tool: sweep -> CSV/PNG, test, shell

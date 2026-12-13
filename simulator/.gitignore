@@ -1,0 +1,17 @@
+# Local college submissions and report generation
+/reports/
+/submission/*.pdf
+/support/artifact.md
+/support/render.ps1
+/support/reports.py
+/verification/pages/
+/verification/template-parts.json
+
+# Local design notes and generated verification files
+/PRODUCT.md
+/DESIGN.md
+/support/workbench.md
+/figures/
+/verification/screens/mobile.png
+/verification/*.csv
+/verification/*.json
